@@ -1,3 +1,4 @@
+import { resolveRuntimeUrl } from "@/config/runtime-config";
 import type { ApiResponse } from "@/lib/types/mycart";
 
 let _accessToken: string | null = null;
@@ -31,7 +32,7 @@ async function handleRequest<T>(url: string, options: RequestInit, isRetry = fal
       headers["Authorization"] = `Bearer ${_accessToken}`;
     }
 
-    const response = await fetch(url, { ...options, headers });
+    const response = await fetch(resolveRuntimeUrl(url), { ...options, headers });
 
     if (response.status === 401 && !isRetry) {
       const refreshed = await attemptRefresh();
@@ -69,7 +70,7 @@ async function handleRequest<T>(url: string, options: RequestInit, isRetry = fal
 
 async function attemptRefresh(): Promise<boolean> {
   try {
-    const res = await fetch("/api/customer/refresh", {
+    const res = await fetch(resolveRuntimeUrl("/api/customer/refresh"), {
       method: "POST",
       credentials: "include",
     });

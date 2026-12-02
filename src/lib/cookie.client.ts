@@ -1,22 +1,23 @@
-// Client-side cookie utilities.
-// These functions manage cookies in the browser only.
-// Server actions handle cookie updates on the server side.
+// Browser-only cookie utilities for static-export preferences.
 
 function writeClientCookie(serializedCookie: string) {
   // biome-ignore lint/suspicious/noDocumentCookie: This project still uses document.cookie for broad browser support.
   document.cookie = serializedCookie;
 }
 
-export function setClientCookie(key: string, value: string, days = 7) {
+export function setClientCookie(key: string, value: string, days = 365) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
-  writeClientCookie(`${key}=${value}; expires=${expires}; path=/`);
+  const secure = window.location.protocol === "https:" ? "; secure" : "";
+  writeClientCookie(`${key}=${encodeURIComponent(value)}; expires=${expires}; path=/; samesite=lax${secure}`);
 }
 
 export function getClientCookie(key: string) {
-  return document.cookie
+  const prefix = `${key}=`;
+  const serialized = document.cookie
     .split("; ")
-    .find((row) => row.startsWith(`${key}=`))
-    ?.split("=")[1];
+    .find((row) => row.startsWith(prefix))
+    ?.slice(prefix.length);
+  return serialized === undefined ? undefined : decodeURIComponent(serialized);
 }
 
 export function deleteClientCookie(key: string) {

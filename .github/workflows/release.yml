@@ -29,16 +29,13 @@ jobs:
         run: npm run check
         continue-on-error: true # Don't block release on lint warnings
 
-      - name: Build project
+      - name: Build static site
         run: npm run build
-        # Note: Builds to .next/ directory for Next.js server deployment
 
       - name: Create release archive
         run: |
-          # Create archive with .next/ build output and .env.example for runtime configuration
-          tar -czf release-${{ github.ref_name }}.tar.gz \
-            .next/ \
-            .env.example
+          # Archive the contents so index.html and runtime-config.json are at the deployment root.
+          tar -czf release-${{ github.ref_name }}.tar.gz -C out .
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -47,32 +44,16 @@ jobs:
             release-${{ github.ref_name }}.tar.gz
           generate_release_notes: true
           body: |
-            ## Deployment Info
-            
-            **Release Archive** (`release-*.tar.gz`):
-            - Contains `.next/` output for Next.js server deployment
-            - Includes `.env.example` with required environment variables
-            
-            ### How to Deploy
-            
-            1. Extract the archive:
-               ```bash
-               tar -xzf release-*.tar.gz
-               ```
-            
-            2. Set environment variables:
-               ```bash
-               cp .env.example .env.local
-               # Edit .env.local and set your values
-               MYCART_API_URL=https://your-api.example.com
-               ```
-            
-            3. Install dependencies and start:
-               ```bash
-               npm ci
-               npm start
-               ```
-            
-            The app will read runtime environment variables from `.env.local` when started.
-            
-            **Built with:** Node.js 22, Next.js 16
+            ## Static Deployment
+
+            The release archive contains the complete static website at its root, including `runtime-config.json`.
+
+            ```bash
+            mkdir site
+            tar -xzf release-*.tar.gz -C site
+            # Edit site/runtime-config.json for this environment.
+            ```
+
+            Serve the extracted directory with a static web server. The `runtime-config.json` file must remain in the site root.
+
+            **Built with:** Node.js 22, Next.js 16 static export

@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 
-export const dynamic = "force-dynamic";
-
 import { StoreFooter } from "./_components/store-footer";
 import { StoreHeader } from "./_components/store-header";
 import { StoreProviders } from "./providers";

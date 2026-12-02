@@ -1,14 +1,12 @@
 /**
  * How each preference should be saved.
  *
- * "client-cookie"  → write cookie on the browser only.
- * "server-cookie"  → write cookie through a Server Action.
- * "localStorage"   → save only on the client (non-layout stuff).
+ * "cookie"         → write a browser-readable cookie on the client.
+ * "localStorage"   → save only on the client.
  * "none"           → no saving, resets on reload.
  *
- * Layout-critical prefs (sidebar_variant / sidebar_collapsible)
- * must stay consistent during SSR → so they can’t use localStorage.
- * Others are flexible and can use any persistence.
+ * Layout-critical preferences use cookies because the pre-hydration script
+ * can apply them before the static page is painted.
  */
 
 import { fontKeys } from "@/lib/fonts/registry";
@@ -21,7 +19,7 @@ import {
 } from "./layout";
 import { THEME_MODE_VALUES, THEME_PRESET_VALUES } from "./theme";
 
-export type PreferencePersistence = "none" | "client-cookie" | "server-cookie" | "localStorage";
+export type PreferencePersistence = "none" | "cookie" | "localStorage";
 
 type LayoutPersistence = Exclude<PreferencePersistence, "localStorage">;
 
@@ -56,49 +54,49 @@ export const PREFERENCE_REGISTRY = {
   theme_mode: definePreference({
     values: THEME_MODE_VALUES,
     defaultValue: "light",
-    persistence: "client-cookie",
+    persistence: "cookie",
     attribute: "data-theme-mode",
   }),
 
   theme_preset: definePreference({
     values: THEME_PRESET_VALUES,
     defaultValue: "default",
-    persistence: "client-cookie",
+    persistence: "cookie",
     attribute: "data-theme-preset",
   }),
 
   font: definePreference({
     values: fontKeys,
     defaultValue: "geist",
-    persistence: "client-cookie",
+    persistence: "cookie",
     attribute: "data-font",
   }),
 
   content_layout: definePreference({
     values: CONTENT_LAYOUT_VALUES,
     defaultValue: "centered",
-    persistence: "client-cookie",
+    persistence: "cookie",
     attribute: "data-content-layout",
   }),
 
   navbar_style: definePreference({
     values: NAVBAR_STYLE_VALUES,
     defaultValue: "sticky",
-    persistence: "client-cookie",
+    persistence: "cookie",
     attribute: "data-navbar-style",
   }),
 
   sidebar_variant: defineSSRPreference({
     values: SIDEBAR_VARIANT_VALUES,
     defaultValue: "sidebar",
-    persistence: "client-cookie",
+    persistence: "cookie",
     attribute: "data-sidebar-variant",
   }),
 
   sidebar_collapsible: defineSSRPreference({
     values: SIDEBAR_COLLAPSIBLE_VALUES,
     defaultValue: "icon",
-    persistence: "client-cookie",
+    persistence: "cookie",
     attribute: "data-sidebar-collapsible",
   }),
 } as const;

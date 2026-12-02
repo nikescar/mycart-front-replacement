@@ -3,6 +3,7 @@
 import { X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { resolveRuntimeUrl } from "@/config/runtime-config";
 import { useCartStore } from "@/lib/store/cart-store";
 import { useSettingsStore } from "@/lib/store/settings-store";
 import type { CartItem } from "@/lib/types/mycart";
@@ -20,7 +21,9 @@ export function CartItemCard({ item, highlighted }: CartItemCardProps) {
   const currency = useSettingsStore((s) => s.settings?.main?.currency ?? "USD");
   const { remove, removeVariant, updateQuantity, incrementQuantity, decrementQuantity } = useCartStore();
 
-  const imageUrl = item.image ? `/uploads/products/${item.id}/${item.image.name}.${item.image.ext}` : null;
+  const imageUrl = item.image
+    ? resolveRuntimeUrl(`/uploads/products/${item.id}/${item.image.name}.${item.image.ext}`)
+    : null;
   const physical = chargesStock(item);
 
   function handleRemove() {

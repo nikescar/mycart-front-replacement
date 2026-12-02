@@ -2,8 +2,6 @@
 
 import * as React from "react";
 
-import { useSearchParams } from "next/navigation";
-
 import { move } from "@dnd-kit/helpers";
 import {
   DragDropProvider,
@@ -76,9 +74,7 @@ function isTaskDragData(value: unknown): value is TaskDragData {
 }
 
 export function Kanban({ initialBoard }: KanbanProps) {
-  const searchParams = useSearchParams();
-  const requestedView = searchParams.get("view");
-  const view = requestedView === "list" || requestedView === "table" ? requestedView : "board";
+  const [view, setView] = React.useState<"board" | "list" | "table">("board");
   const [board, setBoard] = React.useState<BoardState>(initialBoard);
   const [tableOrder, setTableOrder] = React.useState(() =>
     columnIds.flatMap((id) => initialBoard[id].map((task) => task.id)),
@@ -87,10 +83,24 @@ export function Kanban({ initialBoard }: KanbanProps) {
   const boardBeforeDrag = React.useRef<BoardState>(initialBoard);
   const orderedColumns = columnOrder.flatMap((columnId) => columns.find((column) => column.id === columnId) ?? []);
 
+  React.useEffect(() => {
+    const syncView = () => {
+      const requestedView = new URLSearchParams(window.location.search).get("view");
+      setView(requestedView === "list" || requestedView === "table" ? requestedView : "board");
+    };
+
+    syncView();
+    window.addEventListener("popstate", syncView);
+    return () => window.removeEventListener("popstate", syncView);
+  }, []);
+
   function changeView(value: string) {
+    if (value !== "board" && value !== "list" && value !== "table") return;
+
     const url = new URL(window.location.href);
     url.searchParams.set("view", value);
     window.history.pushState(null, "", url);
+    setView(value);
   }
 
   function handleDragStart(event: DragStartEvent) {

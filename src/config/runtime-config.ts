@@ -1,18 +1,61 @@
 /**
- * Runtime configuration loaded from environment variables
- * This module bridges server-side environment variables to client-side code
+ * Runtime configuration loaded from public/runtime-config.json
+ * This allows environment-specific configuration without rebuilding
  */
 
 export interface RuntimeConfig {
   apiUrl: string;
+  siteName: string;
+}
+
+const DEFAULT_CONFIG: RuntimeConfig = {
+  apiUrl: "http://localhost:8080",
+  siteName: "Studio Admin",
+};
+
+let configCache: RuntimeConfig | null = null;
+
+export function getRuntimeApiUrl(): string {
+  return configCache?.apiUrl ?? DEFAULT_CONFIG.apiUrl;
+}
+
+export function resolveRuntimeUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${getRuntimeApiUrl().replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
 }
 
 /**
- * Load runtime config from environment variables
- * This should be called only on the server
+ * Load runtime config from public/runtime-config.json
+ * This should be called on the client side
  */
-export function loadRuntimeConfig(): RuntimeConfig {
-  return {
-    apiUrl: process.env.MYCART_API_URL || "http://localhost:3001",
-  };
+export async function loadRuntimeConfig(): Promise<RuntimeConfig> {
+  // Return cached config if already loaded
+  if (configCache !== null) {
+    return configCache;
+  }
+
+  try {
+    const response = await fetch("/runtime-config.json");
+    if (!response.ok) {
+      console.warn("Failed to load runtime config, using defaults");
+      return DEFAULT_CONFIG;
+    }
+    const data: unknown = await response.json();
+    if (
+      typeof data === "object" &&
+      data !== null &&
+      "apiUrl" in data &&
+      typeof data.apiUrl === "string" &&
+      "siteName" in data &&
+      typeof data.siteName === "string"
+    ) {
+      configCache = { apiUrl: data.apiUrl, siteName: data.siteName };
+      return configCache;
+    }
+
+    throw new Error("Invalid runtime-config.json");
+  } catch (error) {
+    console.error("Error loading runtime config:", error);
+    return DEFAULT_CONFIG;
+  }
 }

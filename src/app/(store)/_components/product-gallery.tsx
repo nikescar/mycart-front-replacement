@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { resolveRuntimeUrl } from "@/config/runtime-config";
+
 interface Image {
   id?: string;
   name: string;
@@ -25,7 +27,7 @@ export function ProductGallery({ images, productId, productName }: ProductGaller
     );
   }
 
-  const toUrl = (img: Image) => `/uploads/products/${productId}/${img.name}.${img.ext}`;
+  const toUrl = (img: Image) => resolveRuntimeUrl(`/uploads/products/${productId}/${img.name}.${img.ext}`);
 
   return (
     <div className="space-y-3">

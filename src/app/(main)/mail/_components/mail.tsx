@@ -5,7 +5,7 @@ import * as React from "react";
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { useSidebar } from "@/components/ui/sidebar";
-import { setClientCookie } from "@/lib/cookie.client";
+import { getClientCookie, setClientCookie } from "@/lib/cookie.client";
 
 import type { Mail } from "./data";
 import { MailInbox } from "./mail-inbox";
@@ -20,14 +20,32 @@ import { useMail } from "./use-mail";
 
 interface MailProps {
   mails: Mail[];
-  defaultLayout: number[] | undefined;
+  defaultLayout?: number[];
 }
 
-export function MailComponent({ mails, defaultLayout = [...DEFAULT_MAIL_LAYOUT] }: MailProps) {
+export function MailComponent({ mails, defaultLayout }: MailProps) {
   const { isMobile } = useSidebar();
   const [isMounted, setIsMounted] = React.useState(false);
+  const [savedLayout, setSavedLayout] = React.useState<number[] | undefined>(defaultLayout);
 
   React.useEffect(() => {
+    const rawLayout = getClientCookie(MAIL_LAYOUT_COOKIE);
+
+    if (rawLayout) {
+      try {
+        const parsedLayout: unknown = JSON.parse(rawLayout);
+        if (
+          Array.isArray(parsedLayout) &&
+          parsedLayout.length === 2 &&
+          parsedLayout.every((size) => typeof size === "number" && Number.isFinite(size))
+        ) {
+          setSavedLayout(parsedLayout);
+        }
+      } catch {
+        // Ignore malformed cookie values and use the default layout.
+      }
+    }
+
     setIsMounted(true);
   }, []);
 
@@ -40,7 +58,7 @@ export function MailComponent({ mails, defaultLayout = [...DEFAULT_MAIL_LAYOUT] 
   return isMobile ? (
     <MailMobileLayout mails={mails} />
   ) : (
-    <MailDesktopLayout mails={mails} defaultLayout={defaultLayout} />
+    <MailDesktopLayout mails={mails} defaultLayout={savedLayout} />
   );
 }
 

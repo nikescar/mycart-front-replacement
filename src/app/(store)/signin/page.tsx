@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -16,8 +16,7 @@ import { customerErrorKey } from "@/lib/utils/customer-errors";
 
 export default function SignInPage() {
   const router = useRouter();
-  const params = useSearchParams();
-  const justCreated = params.get("created") === "1";
+  const [justCreated, setJustCreated] = useState(false);
   const setToken = useAuthStore((s) => s.setToken);
   const t = useTranslation();
 
@@ -28,6 +27,7 @@ export default function SignInPage() {
   const [available, setAvailable] = useState<boolean | null>(null);
 
   useEffect(() => {
+    setJustCreated(new URLSearchParams(window.location.search).get("created") === "1");
     void apiGet<{ enabled: boolean }>("/api/customer/cabinet").then((res) => {
       setAvailable(res.success ? (res.result?.enabled ?? false) : false);
     });

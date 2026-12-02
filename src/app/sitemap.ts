@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 
 import { APP_CONFIG } from "@/config/app-config";
 
+export const dynamic = "force-static";
+
 const PUBLIC_ROUTES = [
   "/",
   "/dashboard/default",

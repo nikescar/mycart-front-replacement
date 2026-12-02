@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { resolveRuntimeUrl } from "@/config/runtime-config";
 import { useCartStore } from "@/lib/store/cart-store";
 import { useSettingsStore } from "@/lib/store/settings-store";
 import type { Product } from "@/lib/types/mycart";
@@ -19,7 +20,9 @@ export function ProductCard({ product }: ProductCardProps) {
   const settings = useSettingsStore((s) => s.settings);
   const currency = settings?.main?.currency ?? "USD";
   const firstImage = product.images?.[0];
-  const imageUrl = firstImage ? `/uploads/products/${product.id}/${firstImage.name}.${firstImage.ext}` : null;
+  const imageUrl = firstImage
+    ? resolveRuntimeUrl(`/uploads/products/${product.id}/${firstImage.name}.${firstImage.ext}`)
+    : null;
 
   const cart = useCartStore((s) => s.items);
   const inCart = cart.some((i) => i.id === product.id && !i.variant_id);

@@ -40,7 +40,7 @@ export const createPreferencesStore = (initialValues: Partial<PreferenceValueMap
         ...(resolvedThemeMode ? { resolvedThemeMode } : {}),
       }));
 
-      void persistPreference(key, value);
+      persistPreference(key, value);
     },
 
     resetPreferences: () => {
@@ -51,7 +51,7 @@ export const createPreferencesStore = (initialValues: Partial<PreferenceValueMap
         const resolved = applyPreference(key, value);
 
         if (resolved) resolvedThemeMode = resolved;
-        void persistPreference(key, value);
+        persistPreference(key, value);
       }
 
       set({

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { resolveRuntimeUrl } from "@/config/runtime-config";
 import { apiGet, apiPost } from "@/lib/api/mycart-client";
 import { useAuthStore } from "@/lib/store/auth-store";
 import type { Customer, CustomerPurchase } from "@/lib/types/mycart";
@@ -131,7 +132,7 @@ export default function AccountPage() {
                       {item.files?.map((file) => (
                         <a
                           key={file.id}
-                          href={`/api/customer/purchases/${file.id}/download`}
+                          href={resolveRuntimeUrl(`/api/customer/purchases/${file.id}/download`)}
                           className="mt-1 inline-flex items-center gap-1 text-sm text-primary underline underline-offset-4 hover:no-underline"
                         >
                           ↓ {file.orig_name}
