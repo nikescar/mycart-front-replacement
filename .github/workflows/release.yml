@@ -35,34 +35,20 @@ jobs:
 
       - name: Create release archive
         run: |
-          # Package .next and essential files for deployment
-          tar -czf release-${{ github.ref_name }}.tar.gz \
-            .next \
-            node_modules \
-            package.json \
-            package-lock.json \
-            next.config.mjs \
-            next-env.d.ts \
-            .env.example
-          
-          # Also create a minimal build-only archive
-          tar -czf build-${{ github.ref_name }}.tar.gz .next/
+          # Create a minimal archive with just .next/ contents
+          tar -czf release-${{ github.ref_name }}.tar.gz .next/
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
             release-${{ github.ref_name }}.tar.gz
-            build-${{ github.ref_name }}.tar.gz
           generate_release_notes: true
           body: |
             ## Deployment Info
             
-            **Full Release** (`release-*.tar.gz`):
-            - Includes `.next`, source files, and node_modules
-            - Extract and run: `npm start`
-            
-            **Build Only** (`build-*.tar.gz`):
-            - Includes just `.next` output for custom deployments
+            **Release Archive** (`release-*.tar.gz`):
+            - Contains only `.next/` output for deployment
+            - Extract to your deployment target and run with Node.js
             
             Built with Node.js 22, Next.js 16
