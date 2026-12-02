@@ -43,7 +43,6 @@ jobs:
             package-lock.json \
             next.config.mjs \
             next-env.d.ts \
-            public/ \
             .env.example
           
           # Also create a minimal build-only archive
