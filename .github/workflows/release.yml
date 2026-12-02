@@ -35,8 +35,10 @@ jobs:
 
       - name: Create release archive
         run: |
-          # Create a minimal archive with just .next/ contents
-          tar -czf release-${{ github.ref_name }}.tar.gz .next/
+          # Create archive with .next/ build output and .env.example for runtime configuration
+          tar -czf release-${{ github.ref_name }}.tar.gz \
+            .next/ \
+            .env.example
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -48,7 +50,29 @@ jobs:
             ## Deployment Info
             
             **Release Archive** (`release-*.tar.gz`):
-            - Contains only `.next/` output for deployment
-            - Extract to your deployment target and run with Node.js
+            - Contains `.next/` output for Next.js server deployment
+            - Includes `.env.example` with required environment variables
             
-            Built with Node.js 22, Next.js 16
+            ### How to Deploy
+            
+            1. Extract the archive:
+               ```bash
+               tar -xzf release-*.tar.gz
+               ```
+            
+            2. Set environment variables:
+               ```bash
+               cp .env.example .env.local
+               # Edit .env.local and set your values
+               MYCART_API_URL=https://your-api.example.com
+               ```
+            
+            3. Install dependencies and start:
+               ```bash
+               npm ci
+               npm start
+               ```
+            
+            The app will read runtime environment variables from `.env.local` when started.
+            
+            **Built with:** Node.js 22, Next.js 16
