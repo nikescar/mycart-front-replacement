@@ -1,0 +1,170 @@
+{
+  "common": {
+    "loading": "ЗАГРУЗКА...",
+    "poweredBy": "Працуе на dure-mycart",
+    "backToHome": "ВЯРНУЦЦА НА ГАЛОЎНУЮ"
+  },
+  "languages": {
+    "en": "English",
+    "zh": "中文",
+    "ko": "한국어",
+    "fr": "Français",
+    "es": "Español",
+    "de": "Deutsch",
+    "it": "Italiano",
+    "be": "Беларуская"
+  },
+  "header": {
+    "cart": "КОШЫК",
+    "language": "Мова",
+    "account": "МАЕ ПАКУПКІ"
+  },
+  "footer": {
+    "follow": "Сачыце за намі:",
+    "allRightsReserved": "Усе правы абаронены",
+    "poweredBy": "Працуе на dure-mycart"
+  },
+  "home": {
+    "products": "ТАВАРЫ",
+    "noProductsFound": "ТАВАРЫ НЕ ЗНОЙДЗЕНЫ",
+    "loading": "ЗАГРУЗКА..."
+  },
+  "cart": {
+    "yourCart": "ВАШ КОШЫК",
+    "inYourCart": "У ВАШЫМ КОШЫКУ",
+    "cartIsEmpty": "КОШЫК ПУСТЫ",
+    "emptyMessage": "Ваш кошык пусты. Дадайце тавары, каб працягнуць пакупкі.",
+    "goToHome": "НА ГАЛОЎНУЮ",
+    "itemsCount": "ПАЗІЦЫІ ({{count}})",
+    "total": "РАЗАМ",
+    "enterEmail": "УВЯДЗІЦЕ ПОШТУ",
+    "emailFreeDescription": "Увядзіце адрас электроннай пошты, на які будзе адпраўлены тавар.",
+    "emailPaidDescription": "Увядзіце адрас электроннай пошты, на які будзе адпраўлены тавар пасля аплаты. Таксама выберыце сістэму аплаты.",
+    "emailPlaceholder": "EMAIL@PRYKLAD.COM",
+    "selectPaymentSystem": "ВЫБРАЦЬ СІСТЭМУ АПЛАТЫ",
+    "stripe": "Stripe",
+    "stripeDescription": "Папулярная сістэма аплаты для картак і іншых метадаў",
+    "paypal": "PayPal",
+    "paypalDescription": "Сістэма аплаты для картак і сродкаў на рахунку PayPal",
+    "portone": "PortOne",
+    "portoneDescription": "Крэдытная картка, віртуальны рахунак і мабільная аплата",
+    "spectrocoin": "Spectrocoin",
+    "spectrocoinDescription": "Сістэма аплаты, якая дазваляе плаціць крыптавалютай",
+    "coinbase": "Coinbase Commerce",
+    "coinbaseDescription": "Сістэма аплаты для разлікаў крыптавалютай (Bitcoin, Ethereum і інш.)",
+    "getForFree": "АТРЫМАЦЬ БЯСПЛАТНА",
+    "checkout": "АПЛАЦІЦЬ",
+    "noPaymentSystems": "НЯМА ДАСТУПНЫХ СІСТЭМ АПЛАТЫ. ЗВЯРНІЦЕСЯ ДА АДМІНІСТРАТАРА.",
+    "selectPaymentError": "Выберыце сістэму аплаты",
+    "selectPaymentErrorPaid": "Выберыце сістэму аплаты для платных пазіцый",
+    "remove": "ПРЫБРАЦЬ",
+    "removeItem": "Прыбраць пазіцыю",
+    "validation_errors_title": "Некаторыя пазіцыі патрабуюць увагі",
+    "out_of_stock": "Гэты тавар больш не даступны",
+    "please_remove": "Прыбярыце яго, каб працягнуць",
+    "price_updated": "Цана была абноўлена",
+    "review_cart": "Праверыць кошык",
+    "quantity_unavailable": "Запытаная колькасць недаступная"
+  },
+  "product": {
+    "addToCart": "ДАДАЦЬ У КОШЫК",
+    "addToCartShort": "ДАДАЦЬ",
+    "add": "ДАДАЦЬ",
+    "removeFromCart": "ПРЫБРАЦЬ З КОШЫКА",
+    "removeFromCartShort": "ПРЫБРАЦЬ",
+    "remove": "ПРЫБРАЦЬ",
+    "free": "БЯСПЛАТНА",
+    "new": "НОВЫ",
+    "description": "АПІСАННЕ",
+    "previousImage": "Папярэдняя выява",
+    "nextImage": "Наступная выява",
+    "selectedVariant": "ВЫБРАНА",
+    "inStock": "У НАЯЎНАСЦІ",
+    "outOfStock": "НЯМА Ў НАЯЎНАСЦІ",
+    "variantNotAvailable": "ГЭТАЯ КАМБІНАЦЫЯ НЕДАСТУПНАЯ",
+    "selectOptions": "ВЫБРАЦЬ ПАРАМЕТРЫ",
+    "details": "ДЭТАЛІ",
+    "quantity": "КОЛЬКАСЦЬ",
+    "download": "СПАМПОЎКА",
+    "downloadDelivery": "Нічога не дасылаецца поштай. Спасылку для спампоўкі дашлюць на вашу пошту, як толькі пройдзе аплата.",
+    "downloadInAccount": "Спампаваць можна і з асабістага кабінета — у любы час.",
+    "variant": "варыянт",
+    "variants": "варыянты"
+  },
+  "account": {
+    "signIn": "УВАЙСЦІ",
+    "signUp": "ЗАРЭГІСТРАВАЦЦА",
+    "signOut": "ВЫЙСЦІ",
+    "signInTitle": "УВАХОД",
+    "signInSubtitle": "Увайдзіце, каб атрымаць усё набытае.",
+    "signUpTitle": "СТВАРЫЦЬ АКАЎНТ",
+    "signUpSubtitle": "Акаўнт збірае ўсё, што вы набываеце, у адным месцы.",
+    "email": "ЭЛЕКТРОННАЯ ПОШТА",
+    "emailPlaceholder": "EMAIL@EXAMPLE.COM",
+    "password": "ПАРОЛЬ",
+    "passwordHint": "НЕ МЕНШ ЗА 8 СІМВАЛАЎ",
+    "name": "ІМЯ (НЕАБАВЯЗКОВА)",
+    "namePlaceholder": "ВАША ІМЯ",
+    "noAccount": "Яшчэ няма акаўнта?",
+    "haveAccount": "Ужо ёсць акаўнт?",
+    "created": "АКАЎНТ СТВОРАНЫ. УВАЙДЗІЦЕ — ЗАКАЗ БУДЗЕ ТАМ.",
+    "signedInAs": "УВАЙШЛІ ЯК",
+    "emptyTitle": "ПАКУПАК ПАКУЛЬ НЯМА",
+    "emptyMessage": "Усё набытае з'явіцца тут і будзе гатовае, калі спатрэбіцца.",
+    "goToShop": "У КРАМУ",
+    "order": "ЗАКАЗ",
+    "quantity": "КОЛ.",
+    "download": "СПАМПАВАЦЬ",
+    "keys": "ВАШЫЯ КЛЮЧЫ",
+    "copy": "КАПІЯВАЦЬ",
+    "copied": "СКАПІЯВАНА",
+    "failed": "НЕ ЎДАЛОСЯ ЗАГРУЗІЦЬ ВАШЫЯ ПАКУПКІ. ПАСПРАБУЙЦЕ ПАЗНЕЙ.",
+    "unavailable": "РАЗДЗЕЛ АКАЎНТА НЕДАСТУПНЫ НА ГЭТЫМ САЙЦЕ.",
+    "invalidEmail": "УВЯДЗІЦЕ САПРАЎДНЫ АДРАС ЭЛЕКТРОННАЙ ПОШТЫ",
+    "shortPassword": "ПАРОЛЬ ПАВІНЕН МЕЦЬ НЕ МЕНШ ЗА 8 СІМВАЛАЎ",
+    "wrongCredentials": "НЯПРАВІЛЬНЫ EMAIL АБО ПАРОЛЬ",
+    "emailTaken": "ГЭТЫ EMAIL УЖО ЗАРЭГІСТРАВАНЫ",
+    "requestFailed": "НЕ ЎДАЛОСЯ ВЫКАНАЦЬ ЗАПЫТ. ПАСПРАБУЙЦЕ ЯШЧЭ РАЗ."
+  },
+  "error": {
+    "notFound": "Старонка не знойдзена",
+    "notFoundTitle": "НЕ ЗНОЙДЗЕНА",
+    "notFoundMessage": "Старонка, якую вы шукаеце, не існуе або была перанесена.",
+    "errorOccurred": "Адбылася памылка",
+    "checkUrl": "Праверце URL на памылкі або вярніцеся на галоўную старонку, каб прагледзець нашы тавары.",
+    "errorTitle": "ПАМЫЛКА",
+    "contactAdmin": "Паспрабуйце яшчэ раз праз некаторы час; калі памылка не знікне — звярніцеся да адміністратара."
+  },
+  "payment": {
+    "success": {
+      "title": "АПЛАТА ПАСПЯХОВАЯ!",
+      "message": "Дзякуй за пакупку. Ваша замова была паспяхова апрацавана.",
+      "orderDetails": "ДЭТАЛІ ЗАМОВЫ",
+      "quantity": "Колькасць:",
+      "each": "за штуку",
+      "redirecting": "Перанакіраванне на галоўную старонку праз некалькі секунд...",
+      "cartIdMissing": "ID кошыка адсутнічае",
+      "loadFailed": "Не ўдалося загрузіць інфармацыю пра кошык"
+    },
+    "cancel": {
+      "title": "АПЛАТА СКАСАВАНА",
+      "message": "Ваша аплата была скасавана. Вы можаце вярнуцца ў кошык і паспрабаваць зноў.",
+      "returnToCart": "ВЯРНУЦЦА Ў КОШЫК"
+    },
+    "failed": "Аплата не ўдалася"
+  },
+  "pagination": {
+    "previous": "Папярэдняя",
+    "next": "Наступная"
+  },
+  "overlay": {
+    "close": "ЗАКРЫЦЬ"
+  },
+  "cookies": {
+    "title": "ЗГОДА НА COOKIES",
+    "description": "Мы выкарыстоўваем cookies, каб палепшыць ваш досвед прагляду і аналізаваць трафік сайта. Націснуўшы «Прыняць», вы згаджаецеся на выкарыстанне cookies. ",
+    "privacyLink": "Даведайцеся больш у нашай Палітыцы прыватнасці",
+    "accept": "ПРЫНЯЦЬ",
+    "reject": "АДХІЛІЦЬ"
+  }
+}
