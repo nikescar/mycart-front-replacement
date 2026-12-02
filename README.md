@@ -1,152 +1,262 @@
-# Next.js Admin Template with TypeScript & Shadcn UI
+[English](README.md) | [한국어](README.ko.md)
 
-**Studio Admin** - Includes multiple dashboards, authentication layouts, customizable theme presets, and more.
+---
 
-<img src="https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/main/media/dashboard.png?version=5" alt="Dashboard Screenshot">
+# Studio Admin
 
-Most admin templates I found, free or paid, felt cluttered, outdated, or too rigid. I built this as a cleaner alternative with features often missing in others, such as theme toggling and layout controls, while keeping the design modern, minimal, and flexible.
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=nextdotjs)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-20+-339933?style=flat-square&logo=nodedotjs)](https://nodejs.org/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-> **View demo:** [studio admin](https://studio-admin.arhamkhnz.com)
+A responsive, production-ready admin dashboard with multiple dashboards, theme customization, and modern UI components.
 
-> [!NOTE]
-> Looking for the Base UI version? Check out [next-shadcn-admin-dashboard-baseui](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui).
->
-> Looking for the React Aria version? Check out [arhamkhnz/next-shadcn-admin-dashboard-aria](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria).
->
-> Looking for the TanStack Start version? Check out [tanstack-shadcn-admin-dashboard](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard).
+<img src="https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/main/media/dashboard.png?version=5" alt="Dashboard Screenshot" width="100%">
 
-> [!TIP]
-> If you're looking for individual blocks, please refer to [Studio Blocks](https://studio-blocks.arhamkhnz.com/).
+## Overview
+
+**Studio Admin** is a modern admin dashboard template built with Next.js 16 and shadcn/ui. It provides multiple pre-built dashboards, customizable theme presets, flexible layouts, and comprehensive authentication flows—all while maintaining a clean, minimal, and professional design.
+
+Most admin templates are either cluttered and outdated or too rigid and opinionated. This template takes a different approach: **clean**, **minimal**, **flexible**, and **production-ready**.
 
 ## Features
 
-- Built with Next.js 16, TypeScript, Tailwind CSS v4, and Shadcn UI  
-- Responsive and mobile-friendly  
-- Customizable theme presets (light/dark modes with color schemes like Tangerine, Brutalist, and more)  
-- Flexible layouts (collapsible sidebar, variable content widths)  
-- Authentication flows and screens  
-- Prebuilt dashboards (Default, CRM, Finance, Analytics, Productivity) plus legacy variants  
-- Role-Based Access Control (RBAC) with config-driven UI and multi-tenant support *(planned)*  
-
-> [!NOTE]
-> The default dashboard uses the **shadcn neutral** theme.  
-> It also includes additional color presets inspired by [Tweakcn](https://tweakcn.com):  
->
-> - Tangerine  
-> - Neo Brutalism  
-> - Soft Pop  
->
-> You can create more presets by following the same structure as the existing ones.
-
-> Looking for the **Next.js 15** version?  
-> Check out the [`archive/next15`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next15) branch.  
-> This branch contains the setup prior to upgrading to Next 16 and the React Compiler.
-
-> Looking for the **Next.js 14 + Tailwind CSS v3** version?  
-> Check out the [`archive/next14-tailwindv3`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next14-tailwindv3) branch.  
-> It has a different color theme and is not actively maintained, but I try to keep it updated with major changes.  
+- ✅ **Modern Stack**: Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui
+- ✅ **Multiple Dashboards**: Default, CRM, Finance, Analytics, Productivity, E-commerce, Academy, Logistics, Infrastructure, Crypto, HR, and more
+- ✅ **Customizable Themes**: Light/dark modes with multiple color presets (Tangerine, Neo Brutalism, Soft Pop)
+- ✅ **Flexible Layouts**: Collapsible sidebar, variable content widths, responsive design
+- ✅ **Authentication Screens**: Sign-in, sign-up, password reset, and more
+- ✅ **Rich UI Components**: Tables, charts, modals, forms, notifications, and comprehensive shadcn/ui integration
+- ✅ **Screen Catalog**: 25+ pre-built screens including File Manager, Chat, Email, Kanban, Calendar, and Invoice
+- ✅ **Developer Experience**: TypeScript strict mode, Biome linting, Husky pre-commit hooks
+- ✅ **Colocation Architecture**: Feature-based file structure for scalability and maintainability
+- ✅ **Mobile-Responsive**: Works seamlessly across all device sizes
+- ✅ **Dark Mode Support**: Built-in theme switching with persistent state
 
 ## Tech Stack
 
-- **Framework**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4  
-- **UI Components**: Shadcn UI  
-- **Validation**: Zod  
-- **Forms & State Management**: React Hook Form, Zustand  
-- **Tables & Data Handling**: TanStack Table  
-- **Tooling & DX**: Biome, Husky  
+| Technology | Purpose |
+|-----------|---------|
+| **Next.js 16** | Full-stack React framework with App Router |
+| **React 19** | UI library with latest features and optimizations |
+| **TypeScript** | Strict type safety throughout the codebase |
+| **Tailwind CSS v4** | Utility-first CSS framework |
+| **shadcn/ui** | Composable component library built on Radix UI |
+| **React Hook Form** | Performant form management |
+| **Zod** | TypeScript-first schema validation |
+| **TanStack Table** | Headless table library for data management |
+| **Zustand** | Lightweight state management |
+| **Biome** | Fast linter and formatter |
+| **Husky** | Git hooks for code quality |
 
-## Screens
+## Project Structure
 
-### Available
-- Default Dashboard  
-- CRM Dashboard  
-- Finance Dashboard  
-- Analytics Dashboard  
-- Productivity Dashboard  
-- E-commerce Dashboard  
-- Academy Dashboard  
-- Logistics Dashboard  
-- Infrastructure Dashboard  
-- File Manager  
-- Patient Monitoring  
-- Crypto Dashboard  
-- HR Dashboard  
-- Products Page  
-- Chat Page  
-- Email Page  
-- Profile  
-- Users Management  
-- Roles Management  
-- Kanban Board  
-- Tasks Page  
-- Invoice Page  
-- Calendar Page  
-- Authentication (4 screens)  
-- Legacy: Default v1, CRM v1, Finance v1, Analytics v1
-
-### Planned
-- Healthcare Dashboard
-- POS Dashboard
-- Restaurant Dashboard
-- Hotel Dashboard
-
-## Colocation File System Architecture
-
-This project follows a **colocation-based architecture** each feature keeps its own pages, components, and logic inside its route folder.  
-Shared UI, hooks, and configuration live at the top level, making the codebase modular, scalable, and easier to maintain as the app grows.
-
-For a full breakdown of the structure with examples, see the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-template).
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── (auth)/            # Authentication pages
+│   └── (main)/dashboard/  # Dashboard routes with feature folders
+├── components/
+│   ├── ui/                # shadcn/ui components
+│   └── ...                # Feature-specific components
+├── hooks/                 # Custom React hooks
+├── lib/                   # Utilities and helpers
+├── styles/                # Global styles and presets
+└── navigation/            # Sidebar and routing config
+```
 
 ## Getting Started
 
-You can run this project locally, or deploy it instantly with Vercel.
+### Prerequisites
 
-### Deploy with Vercel
+- **Node.js**: 20+ or 22 LTS recommended
+- **npm**: 10+ or similar package manager
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Farhamkhnz%2Fnext-shadcn-admin-dashboard)
-
-_Deploy your own copy with one click._
-
-### Run locally
+### Installation
 
 1. **Clone the repository**
    ```bash
    git clone https://github.com/arhamkhnz/next-shadcn-admin-dashboard.git
-   ```
-   
-2. **Navigate into the project**
-   ```bash
-    cd next-shadcn-admin-dashboard
-   ```
-   
-3. **Install dependencies**
-   ```bash
-    npm install
+   cd next-shadcn-admin-dashboard
    ```
 
-4. **Start the development server**
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set environment variables** (if needed)
+   ```bash
+   cp .env.example .env.local
+   # Edit .env.local with your backend API URL
+   ```
+
+4. **Start development server**
    ```bash
    npm run dev
    ```
 
-Your app will be running at [http://localhost:3000](http://localhost:3000)
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Formatting and Linting
+### Available Commands
 
-Format, lint, and organize imports
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run lint` | Run Biome linter |
+| `npm run format` | Format code with Biome |
+| `npm run check` | Full code quality check |
+| `npm run check:fix` | Auto-fix code issues |
+| `npm test` | Run unit tests with Vitest |
+| `npm run test:e2e` | Run E2E tests with Playwright |
+
+### Deploy to Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Farhamkhnz%2Fnext-shadcn-admin-dashboard)
+
+Deploy your own instance with a single click.
+
+## Available Screens
+
+### Dashboards
+- Default Dashboard
+- CRM Dashboard
+- Finance Dashboard
+- Analytics Dashboard
+- Productivity Dashboard
+- E-commerce Dashboard
+- Academy Dashboard
+- Logistics Dashboard
+- Infrastructure Dashboard
+- Crypto Dashboard
+- HR Dashboard
+
+### Pages & Features
+- File Manager
+- Patient Monitoring
+- Products Management
+- Chat Interface
+- Email Client
+- User Profiles
+- Users Management
+- Roles Management
+- Kanban Board
+- Tasks Management
+- Invoice Management
+- Calendar
+- Authentication (Sign In, Sign Up, Forgot Password)
+
+### Legacy Variants
+- Default Dashboard v1
+- CRM Dashboard v1
+- Finance Dashboard v1
+- Analytics Dashboard v1
+
+## Customization
+
+### Adding a New Dashboard
+
+1. Create a new folder under `src/app/(main)/dashboard/<new-screen>/`
+2. Add `page.tsx` and a `_components/` folder
+3. Create your dashboard layout and components
+4. Add entry to `src/navigation/sidebar/sidebar-items.ts`
+
+### Customizing Themes
+
+Theme presets are located in `src/styles/presets/`. Each preset defines color variables and typography settings. You can:
+
+1. Create a new preset file
+2. Define your color tokens
+3. Import and use in your components
+4. Add to theme switcher
+
+For detailed instructions, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Architecture
+
+This project follows a **colocation-based architecture** where each feature keeps its own pages, components, hooks, and logic inside its route folder. Shared UI components, utilities, and configuration live at the top level.
+
+**Benefits:**
+- ✅ Scalable and modular structure
+- ✅ Easy to locate and modify features
+- ✅ Reduced prop drilling
+- ✅ Clear ownership of code
+
+For detailed architecture breakdown, see [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-template).
+
+## Contributing
+
+Contributions are welcome! Whether you're fixing bugs, adding features, or improving documentation:
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feat/amazing-feature`
+3. Commit changes: `git commit -m "feat: add amazing feature"`
+4. Push to branch: `git push origin feat/amazing-feature`
+5. Open a Pull Request
+
+Please follow the guidelines in [CONTRIBUTING.md](CONTRIBUTING.md) and use conventional commit messages.
+
+## Code Quality
+
+This project maintains high code quality standards using:
+
+- **TypeScript**: Strict mode for type safety
+- **Biome**: Fast linting and formatting
+- **Husky**: Pre-commit hooks for automatic checks
+- **ESLint Rules**: Customized rules for consistency
+
+Format and lint your code:
 ```bash
-npx @biomejs/biome check --write
+npm run format
+npm run check:fix
 ```
-> For more information on available rules, fixes, and CLI options, refer to the [Biome documentation](https://biomejs.dev/).
+
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org/):
+- **MAJOR**: Breaking changes
+- **MINOR**: New features (backward compatible)
+- **PATCH**: Bug fixes
+
+Releases are tagged as `v{major}.{minor}.{patch}` on GitHub.
+
+## Roadmap
+
+### Planned Features
+- 🗓️ Healthcare Dashboard
+- 🍕 POS Dashboard
+- 🏨 Restaurant Dashboard
+- 🏩 Hotel Dashboard
+- 🔐 Role-Based Access Control (RBAC) with multi-tenant support
+
+### Archive Branches
+- **Next.js 15**: [`archive/next15`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next15)
+- **Next.js 14 + Tailwind v3**: [`archive/next14-tailwindv3`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next14-tailwindv3)
+
+## Related Variants
+
+Looking for different component libraries?
+- [Base UI Version](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui)
+- [React Aria Version](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria)
+- [TanStack Start Version](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard)
+
+Looking for individual UI components?
+- [Studio Blocks](https://studio-blocks.arhamkhnz.com/)
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+## Support
+
+- 💬 [Open a GitHub Issue](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/issues)
+- 📧 Reach out with questions or suggestions
+- ⭐ Consider giving this project a star if you find it useful
 
 ---
 
-> [!IMPORTANT]  
-> This project is updated frequently. If you’re working from a fork or an older clone, pull the latest changes before syncing. Some updates may include breaking changes.
-
----
-
-Contributions are welcome. Feel free to open issues, feature requests, or start a discussion.
-
-
-**Happy Vibe Coding!**
+**Built with ❤️ for developers who value clean, modern code.**
